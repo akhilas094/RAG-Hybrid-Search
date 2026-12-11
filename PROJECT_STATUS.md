@@ -57,9 +57,10 @@ A full-stack Retrieval-Augmented Generation application that allows users to upl
 
 ### Phase 2: Backend Development
 
-- [ ] Create FastAPI application
-- [ ] Configure backend structure
-- [ ] Create API routes
+- [x] Create FastAPI application
+- [x] Configure backend structure
+- [x] Create initial API endpoints
+- [x] Test API using Swagger UI
 - [ ] Configure PostgreSQL connection
 - [ ] Create database models
 - [ ] Implement document ingestion
@@ -117,11 +118,11 @@ A full-stack Retrieval-Augmented Generation application that allows users to upl
 
 ## Current Status
 
-**Completed:** Initial project setup and GitHub configuration.
+**Completed:** Initial setup and FastAPI backend initialization.
 
-**Current Phase:** Backend development preparation.
+**Current Phase:** Backend development.
 
-**Next Task:** Create the first FastAPI application and configure the backend environment.
+**Next Task:** PostgreSQL installation and database connection.
 
 ## Development Workflow
 
