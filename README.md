@@ -213,6 +213,18 @@ ChromaDB will be used to store vector embeddings for semantic retrieval.
 | citations | Stores source references and verification results | Created |
 | evaluation_results | Stores RAG evaluation metrics | Created |
 
+### Database Migration Management
+
+Alembic is used to manage database schema changes.
+
+- Uses the existing SQLAlchemy database configuration.
+- Loads database credentials through environment variables.
+- Supports initial schema creation and future migrations.
+- Tracks migration revisions using alembic_version.
+- Initial migration tested using a temporary database.
+- Existing database synchronized using a migration baseline.
+
+
 ### Entity Relationship Diagram
 
 ```mermaid
@@ -461,8 +473,8 @@ RAGAS and additional custom evaluation logic will be used to measure system perf
 | Phase 1 | Initial Project Setup | Completed |
 | Phase 2 | FastAPI Backend Setup | Completed |
 | Phase 3 | PostgreSQL Integration | Completed |
-| Phase 4 | Database Models and Migrations | In Progress |
-| Phase 5 | Document Processing | Pending |
+| Phase 4 | Database Models and Migrations | Completed |
+| Phase 5 | Document Processing | In Progress |
 | Phase 6 | Embeddings and Vector Search | Pending |
 | Phase 7 | Hybrid Search and Reranking | Pending |
 | Phase 8 | RAG Answer Generation | Pending |
