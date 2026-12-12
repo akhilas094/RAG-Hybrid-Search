@@ -1,195 +1,402 @@
 
-# RAG Hybrid Search – Project Status
+# RAG Hybrid Search - Project Status
 
 ## Project Overview
 
-A full-stack Retrieval-Augmented Generation application that allows users to upload internal documents and retrieve relevant information using hybrid search.
+**Project Name:** RAG Pipeline with Hybrid Search Over Internal Documents
+
+**Project Type:** MCA Final Year Major Project
+
+**Objective:** Develop a reliable Retrieval-Augmented Generation (RAG) system that retrieves information from internal documents using hybrid search and generates accurate answers with verified citations and confidence scores.
+
+---
 
 ## Technology Stack
 
-### Frontend
-- React.js
-- JavaScript
-- HTML
-- CSS
-
-### Backend
-- Python 3.12
-- FastAPI
-- LangChain
-
-### Databases
-- PostgreSQL – Relational database
-- SQLAlchemy – ORM
-- Psycopg2 – PostgreSQL driver
-- ChromaDB – Vector database
-
-### AI and Search
-- Sentence Transformers
-- BM25
-- Hybrid Search
-- Reciprocal Rank Fusion (RRF)
-- Cross-Encoder Reranking
-- LLM Integration
-
-### Evaluation
-- RAGAS
-
-### Tools
-- Git
-- GitHub
-- VS Code
-- Postman
-- pgAdmin 4
+| Component | Technology |
+|---|---|
+| Frontend | React.js |
+| Backend | Python, FastAPI |
+| Relational Database | PostgreSQL |
+| Database ORM | SQLAlchemy |
+| Database Driver | psycopg2-binary |
+| Database Management | pgAdmin 4 |
+| Database Migrations | Alembic |
+| Vector Database | ChromaDB |
+| AI Framework | LangChain |
+| Embeddings | Sentence Transformers |
+| Keyword Search | BM25 |
+| Rank Fusion | Reciprocal Rank Fusion |
+| Reranking | Cross-Encoder |
+| Evaluation | RAGAS |
+| Version Control | Git and GitHub |
+| Containerization | Docker |
+| Development Environment | VS Code |
 
 ---
 
 ## Development Progress
 
-### Phase 1: Initial Setup
+### Phase 1: Initial Project Setup
+
+**Status: Completed**
 
 - [x] Install Python 3.12.10
-- [x] Create virtual environment
-- [x] Create project folders
-- [x] Configure .gitignore
-- [x] Create requirements.txt
+- [x] Create project directory
+- [x] Create Python virtual environment
+- [x] Configure pip
+- [x] Create initial project folder structure
 - [x] Initialize Git repository
-- [x] Create GitHub repository
+- [x] Create public GitHub repository
+- [x] Create .gitignore
+- [x] Create requirements.txt
 - [x] Create README.md
 - [x] Create PROJECT_STATUS.md
 - [x] Create .env.example
+- [x] Configure environment variables
+- [x] Push initial project setup to GitHub
 
-### Phase 2: Backend Development
+### Phase 2: FastAPI Backend Setup
 
-- [x] Create FastAPI application
-- [x] Configure backend structure
-- [x] Create initial API endpoints
-- [x] Test API using Swagger UI
+**Status: Completed**
 
-### Phase 3: PostgreSQL Integration
+- [x] Create backend directory
+- [x] Create application directory
+- [x] Create API directory
+- [x] Create core directory
+- [x] Create database directory
+- [x] Create models directory
+- [x] Create schemas directory
+- [x] Create services directory
+- [x] Configure Python packages
+- [x] Create main.py
+- [x] Initialize FastAPI application
+- [x] Configure root API endpoint
+- [x] Configure health check endpoint
+- [x] Test FastAPI server
+- [x] Verify Swagger API documentation
+
+### Phase 3: PostgreSQL Database Integration
+
+**Status: Completed**
 
 - [x] Install PostgreSQL
 - [x] Install pgAdmin 4
 - [x] Create rag_db database
 - [x] Install SQLAlchemy
 - [x] Install psycopg2-binary
-- [x] Configure private environment variables
+- [x] Configure database environment variables
 - [x] Create core/config.py
 - [x] Create database/connection.py
-- [x] Connect PostgreSQL with FastAPI
-- [x] Create /db-test endpoint
-- [x] Verify database connection with HTTP 200 OK
+- [x] Configure SQLAlchemy engine
+- [x] Connect FastAPI with PostgreSQL
+- [x] Create database testing endpoint
+- [x] Verify database connection
+- [x] Test database API endpoint
+- [x] Push PostgreSQL integration to GitHub
 
 ### Phase 4: Database Models
 
+**Status: In Progress**
+
 - [x] Create SQLAlchemy Base
-- [x] Create User model
 - [x] Create database initialization script
+
+#### User Model
+
+- [x] Create user.py
+- [x] Define User model
 - [x] Create users table
-- [x] Verify users table in pgAdmin
-- [x] Create Document model
+- [x] Configure user primary key
+- [x] Configure unique email field
+
+#### Document Model
+
+- [x] Create document.py
+- [x] Define Document model
 - [x] Create documents table
-- [x] Verify documents table in pgAdmin
+- [x] Configure document metadata
 - [x] Establish User-Document foreign key
-- [ ] Create Document Chunk model
-- [ ] Create Query model
-- [ ] Create Answer model
-- [ ] Create Citation model
-- [ ] Create Evaluation model
-- [ ] Verify all database relationships
-- [ ] Configure database migrations
+
+#### Document Chunk Model
+
+- [x] Create chunk.py
+- [x] Define DocumentChunk model
+- [x] Create document_chunks table
+- [x] Configure chunking strategy field
+- [x] Configure content hash field
+- [x] Configure embedding reference field
+- [x] Establish Document-Chunk foreign key
+
+#### Query Model
+
+- [x] Create query.py
+- [x] Define Query model
+- [x] Create queries table
+- [x] Configure retrieval method
+- [x] Configure chunking strategy
+- [x] Configure top-k retrieval field
+- [x] Establish User-Query foreign key
+
+#### Answer Model
+
+- [x] Create answer.py
+- [x] Define Answer model
+- [x] Create answers table
+- [x] Configure confidence score field
+- [x] Configure LLM model field
+- [x] Configure response time field
+- [x] Configure abstention field
+- [x] Establish Query-Answer foreign key
+
+#### Citation Model
+
+- [x] Create citation.py
+- [x] Define Citation model
+- [x] Create citations table
+- [x] Configure citation numbering
+- [x] Configure citation verification fields
+- [x] Establish Answer-Citation foreign key
+- [x] Establish Chunk-Citation foreign key
+
+#### Evaluation Model
+
+- [x] Create evaluation.py
+- [x] Define EvaluationResult model
+- [x] Create evaluation_results table
+- [x] Configure correctness score
+- [x] Configure faithfulness score
+- [x] Configure retrieval relevance score
+- [x] Configure citation accuracy score
+- [x] Configure overall evaluation score
+- [x] Establish Answer-Evaluation foreign key
+
+#### Database Verification and Migrations
+
+- [x] Register all seven database models
+- [x] Create all seven PostgreSQL tables
+- [x] Verify all seven database foreign keys
+- [ ] Independently verify score constraints
+- [ ] Independently verify unique constraints
+- [ ] Configure Alembic
+- [ ] Create initial database migration
+- [ ] Establish migration baseline
+- [ ] Verify migration configuration
 
 ### Phase 5: Document Processing
 
-- [ ] Implement document upload API
-- [ ] TXT document loader
-- [ ] PDF document loader
-- [ ] Markdown document loader
-- [ ] HTML document loader
-- [ ] Implement text extraction
-- [ ] Fixed-size chunking
-- [ ] Structure-aware chunking
-- [ ] Semantic chunking
-- [ ] Implement chunk deduplication
+**Status: Pending**
 
-### Phase 6: Vector Search
+- [ ] Create document upload API
+- [ ] Configure file storage
+- [ ] Implement file validation
+- [ ] Implement file size validation
+- [ ] Support PDF documents
+- [ ] Support TXT documents
+- [ ] Support Markdown documents
+- [ ] Support HTML documents
+- [ ] Implement document text extraction
+- [ ] Implement text preprocessing
+- [ ] Implement fixed-size chunking
+- [ ] Implement structure-aware chunking
+- [ ] Implement semantic chunking
+- [ ] Implement exact duplicate detection
+- [ ] Implement near-duplicate detection
+- [ ] Generate chunk metadata
+- [ ] Store document metadata in PostgreSQL
+- [ ] Store document chunks in PostgreSQL
+- [ ] Implement document processing status
+- [ ] Implement document listing API
+- [ ] Implement document deletion API
+- [ ] Test document processing pipeline
 
-- [ ] Generate embeddings
+### Phase 6: Embeddings and Vector Search
+
+**Status: Pending**
+
+- [ ] Configure Sentence Transformers
+- [ ] Select embedding model
+- [ ] Generate document chunk embeddings
 - [ ] Configure ChromaDB
-- [ ] Store document embeddings
-- [ ] Implement semantic search
+- [ ] Create vector collections
+- [ ] Store embeddings in ChromaDB
+- [ ] Link embeddings with PostgreSQL chunks
+- [ ] Generate query embeddings
+- [ ] Implement dense vector search
+- [ ] Implement similarity scoring
+- [ ] Implement top-k vector retrieval
+- [ ] Implement vector deletion
+- [ ] Test vector search functionality
 
-### Phase 7: Hybrid Search
+### Phase 7: Hybrid Search and Reranking
 
-- [ ] Implement BM25 retrieval
-- [ ] Combine vector and keyword search
+**Status: Pending**
+
+- [ ] Configure BM25 keyword search
+- [ ] Create BM25 document index
+- [ ] Implement keyword retrieval
+- [ ] Integrate dense vector retrieval
 - [ ] Implement Reciprocal Rank Fusion
-- [ ] Implement Cross-Encoder Reranking
+- [ ] Combine dense and keyword results
+- [ ] Configure Cross-Encoder model
+- [ ] Implement result reranking
+- [ ] Implement configurable top-k retrieval
+- [ ] Implement retrieval strategy selection
+- [ ] Implement chunking strategy selection
+- [ ] Create hybrid search API
+- [ ] Compare dense-only and hybrid retrieval
+- [ ] Test hybrid search performance
 
-### Phase 8: Answer Generation
+### Phase 8: RAG Answer Generation
 
-- [ ] Integrate LLM
-- [ ] Generate context-aware answers
-- [ ] Implement source citations
-- [ ] Implement citation verification
-- [ ] Implement confidence scoring
-- [ ] Handle insufficient-context queries
+**Status: Pending**
 
-### Phase 9: Frontend Development
+- [ ] Select and configure LLM
+- [ ] Configure LangChain
+- [ ] Create prompt templates
+- [ ] Implement context construction
+- [ ] Integrate retrieved document chunks
+- [ ] Implement answer generation
+- [ ] Generate inline citations
+- [ ] Implement citation source mapping
+- [ ] Implement LLM-based citation verification
+- [ ] Implement composite confidence scoring
+- [ ] Configure low-confidence threshold
+- [ ] Implement answer abstention
+- [ ] Store user questions
+- [ ] Store generated answers
+- [ ] Store citation verification results
+- [ ] Implement query history API
+- [ ] Create RAG question-answering API
+- [ ] Test complete RAG pipeline
 
-- [ ] Create React application
-- [ ] Create responsive user interface
-- [ ] Implement user registration and login
-- [ ] Build document upload interface
-- [ ] Build document management interface
-- [ ] Build search interface
+### Phase 9: React Frontend Development
+
+**Status: Pending**
+
+- [ ] Initialize React application
+- [ ] Configure frontend project structure
+- [ ] Design responsive user interface
+- [ ] Create registration page
+- [ ] Create login page
+- [ ] Implement backend authentication
+- [ ] Implement authorization and document access control
+- [ ] Create user dashboard
+- [ ] Create document upload interface
+- [ ] Create document management interface
+- [ ] Display document processing status
+- [ ] Create question-answering interface
 - [ ] Display generated answers
 - [ ] Display source citations
+- [ ] Display citation verification status
 - [ ] Display confidence scores
-- [ ] Connect React with FastAPI
+- [ ] Create search configuration interface
+- [ ] Create query history interface
+- [ ] Create evaluation dashboard
+- [ ] Integrate React with FastAPI
+- [ ] Implement loading and error handling
+- [ ] Test desktop and mobile responsiveness
 
-### Phase 10: Evaluation and Deployment
+### Phase 10: Evaluation, Testing and Deployment
 
+**Status: Pending**
+
+- [ ] Configure RAGAS
 - [ ] Create golden question-answer dataset
-- [ ] Integrate RAGAS
-- [ ] Evaluate retrieval quality
-- [ ] Evaluate answer correctness
-- [ ] Evaluate faithfulness
-- [ ] Evaluate citation accuracy
+- [ ] Implement answer correctness evaluation
+- [ ] Implement faithfulness evaluation
+- [ ] Implement retrieval relevance evaluation
+- [ ] Implement citation accuracy evaluation
+- [ ] Calculate overall evaluation scores
+- [ ] Store evaluation results in PostgreSQL
 - [ ] Compare chunking strategies
-- [ ] Compare dense-only and hybrid search
-- [ ] Test complete application
+- [ ] Compare retrieval strategies
+- [ ] Compare retrieval with and without reranking
+- [ ] Measure response time
+- [ ] Perform backend testing
+- [ ] Perform frontend testing
+- [ ] Perform integration testing
+- [ ] Perform security testing
 - [ ] Configure Docker
-- [ ] Deploy frontend
-- [ ] Deploy backend
-- [ ] Configure production database
+- [ ] Configure Docker Compose
+- [ ] Prepare production environment
+- [ ] Deploy application
+- [ ] Complete project documentation
+- [ ] Prepare project demonstration
+- [ ] Prepare final project report
+
+---
+
+## Database Status
+
+| Table | Status |
+|---|---|
+| users | Created |
+| documents | Created |
+| document_chunks | Created |
+| queries | Created |
+| answers | Created |
+| citations | Created |
+| evaluation_results | Created |
+
+**Database Tables:** 7 out of 7 created.
+
+**Foreign Key Relationships:** 7 out of 7 verified.
+
+**Database Migrations:** Pending.
+
+---
+
+## Verified Database Relationships
+
+| Parent Table | Child Table | Foreign Key |
+|---|---|---|
+| users | documents | user_id |
+| documents | document_chunks | document_id |
+| users | queries | user_id |
+| queries | answers | query_id |
+| answers | citations | answer_id |
+| document_chunks | citations | chunk_id |
+| answers | evaluation_results | answer_id |
 
 ---
 
 ## Current Status
 
 **Completed:**
+
 - Initial project setup
-- GitHub configuration
-- FastAPI backend initialization
+- Python virtual environment configuration
+- Git and GitHub configuration
+- FastAPI backend setup
+- Swagger API documentation
 - PostgreSQL database integration
-- SQLAlchemy Base configuration
-- User database model creation
-- Users table creation and verification
+- SQLAlchemy configuration
+- Database initialization script
+- All seven database models
+- All seven PostgreSQL tables
+- Verification of all seven foreign key relationships
 
-**Current Phase:** Phase 4 – Database Models.
-**Database Progress:** 2 out of 7 planned tables created.
+**Current Phase:** Phase 4 - Database Models
 
-**Next Task:** Create the Document Chunk model and establish its relationship with the documents table.
+**Completed Phases:** 3 out of 10
 
-## Development Workflow
+**Database Progress:** 7 out of 7 planned tables created.
 
-Each feature will follow this process:
+**Current Task:** Database constraint verification and Alembic migration setup.
 
-1. Understand the requirement.
-2. Implement the code.
-3. Test the feature.
-4. Fix errors.
-5. Update project documentation.
-6. Commit changes to Git.
-7. Push changes to GitHub.
+**Next Phase:** Phase 5 - Document Processing.
+
+**GitHub Status:** Latest database model changes must be committed and pushed if not already completed.
+
+---
+
+## Project Repository
+
+https://github.com/akhilas094/RAG-Hybrid-Search
+
+---
+
+## Last Updated
+
+December 12, 2026
