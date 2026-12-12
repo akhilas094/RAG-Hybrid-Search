@@ -1,4 +1,6 @@
-
+from sqlalchemy import text
+from fastapi import HTTPException
+from backend.app.database.connection import engine
 from fastapi import FastAPI
 
 app = FastAPI(
@@ -21,3 +23,19 @@ def health_check():
     return {
         "status": "healthy"
     }
+@app.get("/db-test")
+def test_database():
+    try:
+        with engine.connect() as connection:
+            connection.execute(text("SELECT 1"))
+
+        return {
+            "status": "success",
+            "message": "PostgreSQL connected successfully"
+        }
+
+    except Exception:
+        raise HTTPException(
+            status_code=503,
+            detail="Database connection failed"
+        )
