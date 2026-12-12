@@ -20,6 +20,8 @@ A full-stack Retrieval-Augmented Generation application that allows users to upl
 
 ### Databases
 - PostgreSQL – Relational database
+- SQLAlchemy – ORM
+- Psycopg2 – PostgreSQL driver
 - ChromaDB – Vector database
 
 ### AI and Search
@@ -38,6 +40,7 @@ A full-stack Retrieval-Augmented Generation application that allows users to upl
 - GitHub
 - VS Code
 - Postman
+- pgAdmin 4
 
 ---
 
@@ -54,6 +57,7 @@ A full-stack Retrieval-Augmented Generation application that allows users to upl
 - [x] Create GitHub repository
 - [x] Create README.md
 - [x] Create PROJECT_STATUS.md
+- [x] Create .env.example
 
 ### Phase 2: Backend Development
 
@@ -61,55 +65,98 @@ A full-stack Retrieval-Augmented Generation application that allows users to upl
 - [x] Configure backend structure
 - [x] Create initial API endpoints
 - [x] Test API using Swagger UI
-- [ ] Configure PostgreSQL connection
-- [ ] Create database models
-- [ ] Implement document ingestion
 
-### Phase 3: Document Processing
+### Phase 3: PostgreSQL Integration
 
+- [x] Install PostgreSQL
+- [x] Install pgAdmin 4
+- [x] Create rag_db database
+- [x] Install SQLAlchemy
+- [x] Install psycopg2-binary
+- [x] Configure private environment variables
+- [x] Create core/config.py
+- [x] Create database/connection.py
+- [x] Connect PostgreSQL with FastAPI
+- [x] Create /db-test endpoint
+- [x] Verify database connection with HTTP 200 OK
+
+### Phase 4: Database Models
+
+- [x] Create SQLAlchemy Base
+- [x] Create User model
+- [x] Create database initialization script
+- [x] Create users table
+- [x] Verify users table in pgAdmin
+- [ ] Create Document model
+- [ ] Create Document Chunk model
+- [ ] Create Query model
+- [ ] Create Answer model
+- [ ] Create Citation model
+- [ ] Create Evaluation model
+- [ ] Verify all database relationships
+- [ ] Configure database migrations
+
+### Phase 5: Document Processing
+
+- [ ] Implement document upload API
 - [ ] TXT document loader
 - [ ] PDF document loader
 - [ ] Markdown document loader
 - [ ] HTML document loader
 - [ ] Implement text extraction
-- [ ] Implement three chunking strategies
+- [ ] Fixed-size chunking
+- [ ] Structure-aware chunking
+- [ ] Semantic chunking
+- [ ] Implement chunk deduplication
 
-### Phase 4: Vector Search
+### Phase 6: Vector Search
 
 - [ ] Generate embeddings
 - [ ] Configure ChromaDB
 - [ ] Store document embeddings
 - [ ] Implement semantic search
 
-### Phase 5: Hybrid Search
+### Phase 7: Hybrid Search
 
 - [ ] Implement BM25 retrieval
 - [ ] Combine vector and keyword search
 - [ ] Implement Reciprocal Rank Fusion
 - [ ] Implement Cross-Encoder Reranking
 
-### Phase 6: Answer Generation
+### Phase 8: Answer Generation
 
 - [ ] Integrate LLM
 - [ ] Generate context-aware answers
 - [ ] Implement source citations
+- [ ] Implement citation verification
+- [ ] Implement confidence scoring
 - [ ] Handle insufficient-context queries
 
-### Phase 7: Frontend Development
+### Phase 9: Frontend Development
 
 - [ ] Create React application
+- [ ] Create responsive user interface
+- [ ] Implement user registration and login
 - [ ] Build document upload interface
+- [ ] Build document management interface
 - [ ] Build search interface
 - [ ] Display generated answers
 - [ ] Display source citations
+- [ ] Display confidence scores
 - [ ] Connect React with FastAPI
 
-### Phase 8: Evaluation and Deployment
+### Phase 10: Evaluation and Deployment
 
+- [ ] Create golden question-answer dataset
 - [ ] Integrate RAGAS
 - [ ] Evaluate retrieval quality
-- [ ] Evaluate answer quality
+- [ ] Evaluate answer correctness
+- [ ] Evaluate faithfulness
+- [ ] Evaluate citation accuracy
+- [ ] Compare chunking strategies
+- [ ] Compare dense-only and hybrid search
 - [ ] Test complete application
+- [ ] Configure Docker
 - [ ] Deploy frontend
 - [ ] Deploy backend
 - [ ] Configure production database
@@ -118,11 +165,22 @@ A full-stack Retrieval-Augmented Generation application that allows users to upl
 
 ## Current Status
 
-**Completed:** Initial setup and FastAPI backend initialization.
+**Completed:**
+- Initial project setup
+- GitHub configuration
+- FastAPI backend initialization
+- PostgreSQL database integration
+- SQLAlchemy Base configuration
+- User database model creation
+- Users table creation and verification
 
-**Current Phase:** Backend development.
+**Current Phase:** Phase 4 – Database Models.
 
-**Next Task:** PostgreSQL installation and database connection.
+**Database Progress:** 1 out of 7 planned tables created.
+
+**Next Task:** Create the Document model and establish its foreign key relationship with the users table.
+
+---
 
 ## Development Workflow
 
@@ -133,21 +191,5 @@ Each feature will follow this process:
 3. Test the feature.
 4. Fix errors.
 5. Update project documentation.
-6. Commit and push changes to GitHub.
-## PostgreSQL Integration - Completed
-
-- Installed PostgreSQL and pgAdmin 4.
-- Created PostgreSQL database rag_db.
-- Installed SQLAlchemy and psycopg2-binary.
-- Configured private environment variables.
-- Created core/config.py.
-- Created database/connection.py.
-- Integrated PostgreSQL with FastAPI.
-- Successfully tested /db-test endpoint.
-- Received HTTP 200 OK.
-
-## Next Phase
-
-- Create PostgreSQL database models.
-- Create database tables.
-- Implement document ingestion.
+6. Commit changes to Git.
+7. Push changes to GitHub.
