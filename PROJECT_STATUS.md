@@ -87,7 +87,10 @@ A full-stack Retrieval-Augmented Generation application that allows users to upl
 - [x] Create database initialization script
 - [x] Create users table
 - [x] Verify users table in pgAdmin
-- [ ] Create Document model
+- [x] Create Document model
+- [x] Create documents table
+- [x] Verify documents table in pgAdmin
+- [x] Establish User-Document foreign key
 - [ ] Create Document Chunk model
 - [ ] Create Query model
 - [ ] Create Answer model
@@ -175,12 +178,9 @@ A full-stack Retrieval-Augmented Generation application that allows users to upl
 - Users table creation and verification
 
 **Current Phase:** Phase 4 – Database Models.
+**Database Progress:** 2 out of 7 planned tables created.
 
-**Database Progress:** 1 out of 7 planned tables created.
-
-**Next Task:** Create the Document model and establish its foreign key relationship with the users table.
-
----
+**Next Task:** Create the Document Chunk model and establish its relationship with the documents table.
 
 ## Development Workflow
 
