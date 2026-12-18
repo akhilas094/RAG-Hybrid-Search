@@ -10,15 +10,17 @@ from fastapi import (
 
 from sqlalchemy.orm import Session
 from sqlalchemy.exc import SQLAlchemyError
+from pypdf.errors import PdfReadError
 
 from backend.app.database.connection import get_db
 from backend.app.models.user import User
 from backend.app.models.document import Document
+
 from backend.app.services.text_extractor import extract_text
-from backend.app.services.document_service import BASE_DIR
-from pypdf.errors import PdfReadError
+from backend.app.services.text_preprocessor import preprocess_pages
 
 from backend.app.services.document_service import (
+    BASE_DIR,
     save_document,
     UPLOAD_DIR
 )
@@ -92,6 +94,7 @@ async def upload_document(
     finally:
         await file.close()
 
+
 @router.post("/{document_id}/extract")
 def extract_document(
     document_id: int,
@@ -121,22 +124,24 @@ def extract_document(
         )
 
     try:
-        pages = extract_text(file_path)
+        raw_pages = extract_text(file_path)
+
+        pages = preprocess_pages(raw_pages)
 
         total_characters = sum(
             len(page["text"]) for page in pages
         )
 
-        document.status = "extracted"
+        document.status = "preprocessed"
 
         db.commit()
 
         return {
-            "message": "Text extracted successfully",
+            "message": "Text extracted and preprocessed successfully",
             "document_id": document_id,
             "filename": document.filename,
             "file_type": document.file_type,
-            "status": "extracted",
+            "status": "preprocessed",
             "total_sections": len(pages),
             "total_characters": total_characters,
             "content": pages
@@ -157,4 +162,3 @@ def extract_document(
             status_code=500,
             detail="Document extraction failed"
         )
-

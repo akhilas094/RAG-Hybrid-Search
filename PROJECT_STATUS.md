@@ -191,9 +191,13 @@
 - [x] Verify migration revision
 - [x] Verify database schema synchronization
 
+
+
 ### Phase 5: Document Processing
 
-**Status: Pending**
+**Status: In Progress**
+
+#### Document Upload and Validation
 
 - [x] Install document processing packages
 - [x] Create document upload API
@@ -203,31 +207,91 @@
 - [x] Implement empty file validation
 - [x] Implement UUID-based filenames
 - [x] Test successful document upload
+- [ ] Complete remaining file validation tests
+
+#### PostgreSQL Metadata Integration
+
 - [x] Configure SQLAlchemy database sessions
 - [x] Create temporary test user
 - [x] Integrate document upload with PostgreSQL
 - [x] Implement user existence validation
+- [x] Implement database rollback and file cleanup
 - [x] Verify successful document metadata storage
 - [x] Verify rejected upload creates no database record
-- - [x] Create text extraction service
+
+#### Text Extraction
+
+- [x] Create text extraction service
 - [x] Implement PDF text extraction
 - [x] Implement TXT text extraction
 - [x] Implement Markdown text extraction
 - [x] Implement HTML text extraction
 - [x] Preserve PDF page numbers
--- [x] Test all four extraction methods
+- [x] Test all four extraction methods
 - [x] Integrate text extraction with FastAPI
 - [x] Implement document path validation
 - [x] Implement extraction error handling
 - [x] Implement document status update
 - [x] Verify extracted status in PostgreSQL
+- [ ] Verify empty text extraction handling
 - [ ] Complete remaining extraction API tests
-- [ ] Implement text preprocessing
+
+#### Text Preprocessing and Normalization
+
+- [x] Create text_preprocessor.py
+- [x] Implement Unicode normalization
+- [x] Implement control character removal
+- [x] Implement whitespace normalization
+- [x] Implement line break normalization
+- [x] Preserve paragraph boundaries
+- [x] Preserve PDF page metadata
+- [x] Test sample text preprocessing
+- [x] Test uploaded document preprocessing
+- [x] Verify page number preservation
+- [x] Integrate preprocessing with FastAPI
+- [x] Implement preprocessing status update
+- [x] Verify preprocessed status in PostgreSQL
+- [ ] Complete dedicated Unicode and control character tests
+
+#### Document Chunking
+
+- [ ] Create chunking_service.py
 - [ ] Implement fixed-size chunking
 - [ ] Implement structure-aware chunking
 - [ ] Implement semantic chunking
-- [ ] Implement duplicate detection
+- [ ] Implement configurable chunk size
+- [ ] Implement configurable chunk overlap
+- [ ] Implement chunk indexing
+- [ ] Preserve chunk metadata and page numbers
+- [ ] Implement chunking strategy selection
+- [ ] Test all three chunking strategies
+
+#### Duplicate Detection
+
+- [ ] Implement content hashing
+- [ ] Implement exact duplicate detection
+- [ ] Implement near-duplicate detection
+- [ ] Remove redundant document chunks
+- [ ] Test duplicate detection
+
+#### Document Chunk Storage
+
+- [ ] Integrate chunking service with PostgreSQL
 - [ ] Store document chunks in PostgreSQL
+- [ ] Store chunking strategy metadata
+- [ ] Implement chunk processing status updates
+- [ ] Verify stored chunks in pgAdmin
+
+#### Complete Document Processing Pipeline
+
+- [ ] Integrate extraction and preprocessing
+      with chunking and duplicate detection
+- [ ] Create complete document processing API
+- [ ] Implement processing error handling
+- [ ] Verify document processing status transitions
+- [ ] Test complete document processing workflow
+- [ ] Update project documentation
+- [ ] Commit and push completed Phase 5 to GitHub
 
 ### Phase 6: Embeddings and Vector Search
 
@@ -362,7 +426,7 @@
 
 **Foreign Key Relationships:** 7 out of 7 verified.
 
-**Database Migrations:** Pending.
+**Database Migrations:** Initial migration baseline established.
 
 ---
 
@@ -395,15 +459,37 @@
 - All seven database models
 - All seven PostgreSQL tables
 - Verification of all seven foreign key relationships
+- Database constraint verification
+- Alembic migration configuration
+- Initial database migration baseline
+- Document upload API
+- File validation implementation
+- Local document storage
+- PostgreSQL document metadata integration
+- Multi-format text extraction
+- PDF page number preservation
+- Text extraction API integration
+- Text preprocessing and normalization
+- Unicode normalization implementation
+- Control character removal implementation
+- Whitespace and line break normalization
+- Paragraph and page metadata preservation
+- FastAPI preprocessing integration
+- PostgreSQL preprocessing status verification
+
 **Current Phase:** Phase 5 - Document Processing.
 
-**Latest Milestone:** Text extraction API integration
-and PostgreSQL status verification.
+**Latest Milestone:** Text preprocessing and
+FastAPI integration successfully verified.
 
-**Next Task:** Text preprocessing and normalization.
+**Next Task:** Implement fixed-size chunking.
+
+**Next File:** backend/app/services/chunking_service.py
 
 **Last Updated:** December 18, 2026.
 
+**GitHub Status:** Latest preprocessing changes
+must be committed and pushed if not already completed.
 **GitHub Status:** Latest database model changes must be committed and pushed if not already completed.
 
 ---
