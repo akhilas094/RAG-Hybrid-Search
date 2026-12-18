@@ -61,3 +61,5 @@ data/processed/*
 # Logs
 *.log
 logs/
+# Uploaded documents
+/uploads/

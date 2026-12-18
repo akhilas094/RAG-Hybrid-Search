@@ -60,3 +60,7 @@ sqlalchemy
 psycopg2-binary
 python-dotenv
 alembic==1.20.1
+python-multipart
+pypdf
+beautifulsoup4==4.15.0
+markdown==3.11.4

@@ -2,12 +2,14 @@ from sqlalchemy import text
 from fastapi import HTTPException
 from backend.app.database.connection import engine
 from fastapi import FastAPI
+from backend.app.api.documents import router as document_router
 
 app = FastAPI(
     title="RAG Hybrid Search API",
     description="RAG Pipeline with Hybrid Search Over Internal Documents",
     version="1.0.0"
 )
+app.include_router(document_router)
 
 
 @app.get("/")

@@ -431,7 +431,7 @@ http://127.0.0.1:8000/redoc
 | GET | /db-test | PostgreSQL connection test |
 | GET | /docs | Swagger API documentation |
 | GET | /redoc | ReDoc API documentation |
-
+| POST | /documents/upload | Upload and validate documents |
 Additional APIs for authentication, document processing, hybrid retrieval, answer generation and evaluation will be implemented in upcoming phases.
 
 ---
@@ -498,6 +498,12 @@ The project has successfully completed:
 - Creation of all seven database models
 - Creation of all seven PostgreSQL tables
 - Verification of all seven foreign key relationships
+- Document upload API implementation
+- Local document storage
+- PDF, TXT, Markdown and HTML extension support
+- Maximum file size validation (10 MB)
+- UUID-based file naming
+- Successful document upload testing using Swagger UI
 
 ### Current Milestone
 
