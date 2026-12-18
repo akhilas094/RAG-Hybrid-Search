@@ -209,8 +209,25 @@
 - [x] Implement user existence validation
 - [x] Verify successful document metadata storage
 - [x] Verify rejected upload creates no database record
-- [ ] Complete remaining file validation tests
-- [ ] Implement document text extraction
+- - [x] Create text extraction service
+- [x] Implement PDF text extraction
+- [x] Implement TXT text extraction
+- [x] Implement Markdown text extraction
+- [x] Implement HTML text extraction
+- [x] Preserve PDF page numbers
+-- [x] Test all four extraction methods
+- [x] Integrate text extraction with FastAPI
+- [x] Implement document path validation
+- [x] Implement extraction error handling
+- [x] Implement document status update
+- [x] Verify extracted status in PostgreSQL
+- [ ] Complete remaining extraction API tests
+- [ ] Implement text preprocessing
+- [ ] Implement fixed-size chunking
+- [ ] Implement structure-aware chunking
+- [ ] Implement semantic chunking
+- [ ] Implement duplicate detection
+- [ ] Store document chunks in PostgreSQL
 
 ### Phase 6: Embeddings and Vector Search
 
@@ -378,16 +395,14 @@
 - All seven database models
 - All seven PostgreSQL tables
 - Verification of all seven foreign key relationships
-
 **Current Phase:** Phase 5 - Document Processing.
 
-**Completed Phases:** 4 out of 10.
+**Latest Milestone:** Text extraction API integration
+and PostgreSQL status verification.
 
-**Database Progress:** 7 application tables and 1 migration tracking table.
+**Next Task:** Text preprocessing and normalization.
 
-**Database Migrations:** Completed.
-
-**Next Task:** Implement document upload API and file storage.
+**Last Updated:** December 18, 2026.
 
 **GitHub Status:** Latest database model changes must be committed and pushed if not already completed.
 

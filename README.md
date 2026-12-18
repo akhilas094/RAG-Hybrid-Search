@@ -432,6 +432,8 @@ http://127.0.0.1:8000/redoc
 | GET | /docs | Swagger API documentation |
 | GET | /redoc | ReDoc API documentation |
 | POST | /documents/upload | Upload and validate documents |
+|POST /documents/{document_id}/extract
+| POST | /documents/{document_id}/extract | Extract document text and update processing status |
 Additional APIs for authentication, document processing, hybrid retrieval, answer generation and evaluation will be implemented in upcoming phases.
 
 ---
@@ -508,6 +510,13 @@ The project has successfully completed:
 - User existence validation
 - Document metadata verification using pgAdmin
 - Database rollback and file cleanup implementation
+- Multi-format document text extraction
+- PDF page number preservation
+- Markdown and HTML text conversion
+- FastAPI text extraction endpoint
+- Document path validation
+- Document processing status management
+- PostgreSQL extraction status verification
 
 ### Current Milestone
 

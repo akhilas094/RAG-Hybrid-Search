@@ -14,6 +14,9 @@ from sqlalchemy.exc import SQLAlchemyError
 from backend.app.database.connection import get_db
 from backend.app.models.user import User
 from backend.app.models.document import Document
+from backend.app.services.text_extractor import extract_text
+from backend.app.services.document_service import BASE_DIR
+from pypdf.errors import PdfReadError
 
 from backend.app.services.document_service import (
     save_document,
@@ -88,3 +91,70 @@ async def upload_document(
 
     finally:
         await file.close()
+
+@router.post("/{document_id}/extract")
+def extract_document(
+    document_id: int,
+    db: Session = Depends(get_db)
+):
+
+    document = db.get(Document, document_id)
+
+    if document is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Document not found"
+        )
+
+    file_path = (BASE_DIR / document.file_path).resolve()
+
+    if not file_path.is_relative_to(UPLOAD_DIR.resolve()):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid document path"
+        )
+
+    if not file_path.is_file():
+        raise HTTPException(
+            status_code=404,
+            detail="Document file not found"
+        )
+
+    try:
+        pages = extract_text(file_path)
+
+        total_characters = sum(
+            len(page["text"]) for page in pages
+        )
+
+        document.status = "extracted"
+
+        db.commit()
+
+        return {
+            "message": "Text extracted successfully",
+            "document_id": document_id,
+            "filename": document.filename,
+            "file_type": document.file_type,
+            "status": "extracted",
+            "total_sections": len(pages),
+            "total_characters": total_characters,
+            "content": pages
+        }
+
+    except (ValueError, UnicodeError, PdfReadError):
+        db.rollback()
+
+        raise HTTPException(
+            status_code=422,
+            detail="Unable to extract readable text"
+        )
+
+    except (SQLAlchemyError, OSError):
+        db.rollback()
+
+        raise HTTPException(
+            status_code=500,
+            detail="Document extraction failed"
+        )
+
