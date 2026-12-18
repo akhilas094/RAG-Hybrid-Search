@@ -203,10 +203,14 @@
 - [x] Implement empty file validation
 - [x] Implement UUID-based filenames
 - [x] Test successful document upload
-- [ ] Complete all file validation tests
-- [ ] Store document metadata in PostgreSQL
+- [x] Configure SQLAlchemy database sessions
+- [x] Create temporary test user
+- [x] Integrate document upload with PostgreSQL
+- [x] Implement user existence validation
+- [x] Verify successful document metadata storage
+- [x] Verify rejected upload creates no database record
+- [ ] Complete remaining file validation tests
 - [ ] Implement document text extraction
-
 
 ### Phase 6: Embeddings and Vector Search
 

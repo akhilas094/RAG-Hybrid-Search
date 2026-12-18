@@ -58,6 +58,7 @@ async def save_document(file: UploadFile):
     return {
         "filename": filename,
         "stored_filename": unique_filename,
+        "file_path": f"uploads/{unique_filename}",
         "file_type": extension.lstrip("."),
         "file_size": file_size,
         "status": "uploaded"

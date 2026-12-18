@@ -1,6 +1,9 @@
+
 from sqlalchemy import create_engine
 from sqlalchemy.engine import URL
-from sqlalchemy.orm import sessionmaker, declarative_base
+from sqlalchemy.orm import sessionmaker
+
+from backend.app.database.base import Base
 
 from backend.app.core.config import (
     DB_HOST,
@@ -29,8 +32,6 @@ SessionLocal = sessionmaker(
     autoflush=False,
     bind=engine
 )
-
-Base = declarative_base()
 
 
 def get_db():
