@@ -435,6 +435,7 @@ http://127.0.0.1:8000/redoc
 |POST /documents/{document_id}/extract
 | POST | /documents/{document_id}/extract | Extract document text and update processing status |
 | POST | /documents/{document_id}/chunk | Generate fixed-size document chunks |
+| POST | /documents/{document_id}/chunk | Generate chunks using the selected chunking strategy |
 Additional APIs for authentication, document processing, hybrid retrieval, answer generation and evaluation will be implemented in upcoming phases.
 
 ---
@@ -525,6 +526,11 @@ The project has successfully completed:
 - Chunking configuration validation
 - FastAPI chunking endpoint
 - PostgreSQL chunking status verification
+- Structure-aware document chunking
+- Paragraph and sentence-based splitting
+- Configurable maximum chunk size
+- Chunking strategy selection
+- Fixed-size and structure-aware API integration
 
 ### Current Milestone
 

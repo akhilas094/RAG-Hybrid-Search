@@ -19,9 +19,15 @@ from backend.app.models.document import Document
 
 from backend.app.services.text_extractor import extract_text
 from backend.app.services.text_preprocessor import preprocess_pages
-
+from typing import Literal
 from backend.app.services.chunking_service import (
     fixed_size_chunking,
+    DEFAULT_CHUNK_SIZE,
+    DEFAULT_CHUNK_OVERLAP
+)
+from backend.app.services.chunking_service import (
+    fixed_size_chunking,
+    structure_aware_chunking,
     DEFAULT_CHUNK_SIZE,
     DEFAULT_CHUNK_OVERLAP
 )
@@ -175,28 +181,39 @@ def extract_document(
         )
 
 
-# Fixed-size Chunking API
+
+
+# Document Chunking API
 
 @router.post("/{document_id}/chunk")
 def chunk_document(
     document_id: int,
+
+    chunking_strategy: Literal[
+        "fixed_size",
+        "structure_aware"
+    ] = Query("fixed_size"),
+
     chunk_size: int = Query(
         DEFAULT_CHUNK_SIZE,
         ge=1,
         le=10000
     ),
+
     chunk_overlap: int = Query(
         DEFAULT_CHUNK_OVERLAP,
         ge=0
     ),
+
     db: Session = Depends(get_db)
 ):
 
-    if chunk_overlap >= chunk_size:
-        raise HTTPException(
-            status_code=400,
-            detail="Chunk overlap must be smaller than chunk size"
-        )
+    if chunking_strategy == "fixed_size":
+        if chunk_overlap >= chunk_size:
+            raise HTTPException(
+                status_code=400,
+                detail="Chunk overlap must be smaller than chunk size"
+            )
 
     document = db.get(Document, document_id)
 
@@ -206,7 +223,9 @@ def chunk_document(
             detail="Document not found"
         )
 
-    file_path = (BASE_DIR / document.file_path).resolve()
+    file_path = (
+        BASE_DIR / document.file_path
+    ).resolve()
 
     if not file_path.is_relative_to(UPLOAD_DIR.resolve()):
         raise HTTPException(
@@ -221,15 +240,29 @@ def chunk_document(
         )
 
     try:
+
         raw_pages = extract_text(file_path)
 
         pages = preprocess_pages(raw_pages)
 
-        chunks = fixed_size_chunking(
-            pages,
-            chunk_size=chunk_size,
-            chunk_overlap=chunk_overlap
-        )
+        if chunking_strategy == "fixed_size":
+
+            chunks = fixed_size_chunking(
+                pages,
+                chunk_size=chunk_size,
+                chunk_overlap=chunk_overlap
+            )
+
+            effective_overlap = chunk_overlap
+
+        else:
+
+            chunks = structure_aware_chunking(
+                pages,
+                chunk_size=chunk_size
+            )
+
+            effective_overlap = 0
 
         document.status = "chunked"
 
@@ -240,9 +273,9 @@ def chunk_document(
             "document_id": document_id,
             "filename": document.filename,
             "status": "chunked",
-            "chunking_strategy": "fixed_size",
+            "chunking_strategy": chunking_strategy,
             "chunk_size": chunk_size,
-            "chunk_overlap": chunk_overlap,
+            "chunk_overlap": effective_overlap,
             "total_chunks": len(chunks),
             "chunks": chunks
         }

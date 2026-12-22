@@ -255,6 +255,8 @@
 
 #### Document Chunking
 
+#### Document Chunking
+
 - [x] Create chunking_service.py
 - [x] Implement fixed-size chunking
 - [x] Implement configurable chunk size
@@ -266,13 +268,19 @@
 - [x] Implement chunking configuration validation
 - [x] Implement document chunking status update
 - [x] Verify chunked status in PostgreSQL
-- [ ] Verify remaining chunking API validation tests
-- [ ] Implement structure-aware chunking
+- [x] Implement structure-aware chunking
+- [x] Implement paragraph-based splitting
+- [x] Implement sentence-based splitting
+- [x] Implement maximum chunk size handling
+- [x] Test structure-aware chunking
+- [x] Implement chunking strategy selection
+- [x] Integrate structure-aware chunking with FastAPI
+- [x] Verify structure-aware API execution
 - [ ] Implement semantic chunking
-- [ ] Implement chunking strategy selection
-- [ ] Test structure-aware chunking
 - [ ] Test semantic chunking
+- [ ] Integrate semantic chunking with FastAPI
 - [ ] Verify all chunk metadata
+- [ ] Complete remaining API validation tests
 
 #### Duplicate Detection
 
@@ -487,10 +495,10 @@
 
 **Current Phase:** Phase 5 - Document Processing.
 
-**Latest Milestone:** Fixed-size chunking and
-FastAPI integration with PostgreSQL status verification.
+**Latest Milestone:** Structure-aware chunking
+and chunking strategy selection API integration.
 
-**Next Task:** Implement structure-aware chunking.
+**Next Task:** Implement semantic chunking.
 
 **Last Updated:** December 22, 2026.
 
