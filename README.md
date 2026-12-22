@@ -434,6 +434,7 @@ http://127.0.0.1:8000/redoc
 | POST | /documents/upload | Upload and validate documents |
 |POST /documents/{document_id}/extract
 | POST | /documents/{document_id}/extract | Extract document text and update processing status |
+| POST | /documents/{document_id}/chunk | Generate fixed-size document chunks |
 Additional APIs for authentication, document processing, hybrid retrieval, answer generation and evaluation will be implemented in upcoming phases.
 
 ---
@@ -517,6 +518,13 @@ The project has successfully completed:
 - Document path validation
 - Document processing status management
 - PostgreSQL extraction status verification
+- Fixed-size document chunking
+- Configurable chunk size and overlap
+- Sequential chunk indexing
+- Page number preservation
+- Chunking configuration validation
+- FastAPI chunking endpoint
+- PostgreSQL chunking status verification
 
 ### Current Milestone
 

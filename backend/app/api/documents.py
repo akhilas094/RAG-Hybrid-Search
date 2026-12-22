@@ -5,7 +5,8 @@ from fastapi import (
     File,
     Form,
     Depends,
-    HTTPException
+    HTTPException,
+    Query
 )
 
 from sqlalchemy.orm import Session
@@ -19,6 +20,12 @@ from backend.app.models.document import Document
 from backend.app.services.text_extractor import extract_text
 from backend.app.services.text_preprocessor import preprocess_pages
 
+from backend.app.services.chunking_service import (
+    fixed_size_chunking,
+    DEFAULT_CHUNK_SIZE,
+    DEFAULT_CHUNK_OVERLAP
+)
+
 from backend.app.services.document_service import (
     BASE_DIR,
     save_document,
@@ -31,6 +38,8 @@ router = APIRouter(
     tags=["Documents"]
 )
 
+
+# Document Upload API
 
 @router.post("/upload", status_code=201)
 async def upload_document(
@@ -94,6 +103,8 @@ async def upload_document(
     finally:
         await file.close()
 
+
+# Text Extraction and Preprocessing API
 
 @router.post("/{document_id}/extract")
 def extract_document(
@@ -161,4 +172,93 @@ def extract_document(
         raise HTTPException(
             status_code=500,
             detail="Document extraction failed"
+        )
+
+
+# Fixed-size Chunking API
+
+@router.post("/{document_id}/chunk")
+def chunk_document(
+    document_id: int,
+    chunk_size: int = Query(
+        DEFAULT_CHUNK_SIZE,
+        ge=1,
+        le=10000
+    ),
+    chunk_overlap: int = Query(
+        DEFAULT_CHUNK_OVERLAP,
+        ge=0
+    ),
+    db: Session = Depends(get_db)
+):
+
+    if chunk_overlap >= chunk_size:
+        raise HTTPException(
+            status_code=400,
+            detail="Chunk overlap must be smaller than chunk size"
+        )
+
+    document = db.get(Document, document_id)
+
+    if document is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Document not found"
+        )
+
+    file_path = (BASE_DIR / document.file_path).resolve()
+
+    if not file_path.is_relative_to(UPLOAD_DIR.resolve()):
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid document path"
+        )
+
+    if not file_path.is_file():
+        raise HTTPException(
+            status_code=404,
+            detail="Document file not found"
+        )
+
+    try:
+        raw_pages = extract_text(file_path)
+
+        pages = preprocess_pages(raw_pages)
+
+        chunks = fixed_size_chunking(
+            pages,
+            chunk_size=chunk_size,
+            chunk_overlap=chunk_overlap
+        )
+
+        document.status = "chunked"
+
+        db.commit()
+
+        return {
+            "message": "Document chunked successfully",
+            "document_id": document_id,
+            "filename": document.filename,
+            "status": "chunked",
+            "chunking_strategy": "fixed_size",
+            "chunk_size": chunk_size,
+            "chunk_overlap": chunk_overlap,
+            "total_chunks": len(chunks),
+            "chunks": chunks
+        }
+
+    except (ValueError, UnicodeError, PdfReadError):
+        db.rollback()
+
+        raise HTTPException(
+            status_code=422,
+            detail="Unable to process document text"
+        )
+
+    except (SQLAlchemyError, OSError):
+        db.rollback()
+
+        raise HTTPException(
+            status_code=500,
+            detail="Document chunking failed"
         )
