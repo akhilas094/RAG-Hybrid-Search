@@ -437,7 +437,7 @@ http://127.0.0.1:8000/redoc
 | POST | /documents/{document_id}/chunk | Generate fixed-size document chunks |
 | POST | /documents/{document_id}/chunk | Generate chunks using the selected chunking strategy |
 | POST | /documents/{document_id}/chunk | Generate and deduplicate document chunks |
-
+| POST | /documents/{document_id}/chunk | Generate, deduplicate and store document chunks |
 Additional APIs for authentication, document processing, hybrid retrieval, answer generation and evaluation will be implemented in upcoming phases.
 
 ---
@@ -551,6 +551,15 @@ The project has successfully completed:
 - Deduplication mode selection (none, exact, near)
 - FastAPI chunking and deduplication integration
 - PostgreSQL document status verification
+- Permanent PostgreSQL document chunk storage
+- JSONB-based source metadata storage
+- Alembic database schema migration
+- Strategy-based chunk replacement
+- SHA-256 content hash persistence
+- Duplicate database record prevention
+- Document processing status management
+- FastAPI chunk storage integration
+- Verified storage of all three chunking strategies
 
 ### Current Milestone
 

@@ -307,13 +307,31 @@
 - [ ] Complete remaining duplicate detection tests
 - [ ] Verify all API response counts
 - [ ] Store duplicate source metadata permanently
+
+
 #### Document Chunk Storage
 
-- [ ] Integrate chunking service with PostgreSQL
-- [ ] Store document chunks in PostgreSQL
-- [ ] Store chunking strategy metadata
-- [ ] Implement chunk processing status updates
-- [ ] Verify stored chunks in pgAdmin
+- [x] Inspect existing DocumentChunk model
+- [x] Add JSONB source metadata columns
+- [x] Generate Alembic migration
+- [x] Apply database migration
+- [x] Verify JSONB columns in PostgreSQL
+- [x] Create chunk_storage_service.py
+- [x] Implement permanent chunk storage
+- [x] Implement strategy-based chunk replacement
+- [x] Implement content hash storage
+- [x] Implement source metadata storage
+- [x] Implement near-duplicate metadata storage
+- [x] Integrate chunk storage with FastAPI
+- [x] Implement document status update
+- [x] Verify fixed-size chunk storage
+- [x] Verify structure-aware chunk storage
+- [x] Verify semantic chunk storage
+- [x] Verify duplicate database record prevention
+- [x] Verify total stored chunk count
+- [x] Verify stored document status
+- [ ] Confirm repeated processing replacement count
+- [ ] Verify non-empty near-duplicate metadata
 
 #### Complete Document Processing Pipeline
 
@@ -512,10 +530,11 @@
 
 **Current Phase:** Phase 5 - Document Processing.
 
-**Latest Milestone:** Exact and near-duplicate detection
-with FastAPI integration.
+**Latest Milestone:** Permanent PostgreSQL chunk
+storage with all three chunking strategies.
 
-**Next Task:** PostgreSQL document chunk storage.
+**Next Task:** Final document processing validation
+and ChromaDB integration.
 
 **Last Updated:** December 23, 2026.
 **GitHub Status:** Latest preprocessing changes

@@ -6,8 +6,11 @@ from sqlalchemy import (
     Text,
     ForeignKey,
     DateTime,
-    UniqueConstraint
+    UniqueConstraint,
+    text
 )
+
+from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.sql import func
 from backend.app.database.base import Base
 
@@ -56,6 +59,20 @@ class DocumentChunk(Base):
         String(255),
         unique=True,
         nullable=True
+    )
+
+    sources = Column(
+        JSONB,
+        nullable=False,
+        default=list,
+        server_default=text("'[]'::jsonb")
+    )
+
+    near_duplicate_sources = Column(
+        JSONB,
+        nullable=False,
+        default=list,
+        server_default=text("'[]'::jsonb")
     )
 
     created_at = Column(

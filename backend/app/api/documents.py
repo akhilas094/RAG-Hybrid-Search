@@ -22,6 +22,10 @@ from backend.app.models.document import Document
 from backend.app.services.text_extractor import extract_text
 from backend.app.services.text_preprocessor import preprocess_pages
 
+from backend.app.services.chunk_storage_service import (
+    store_document_chunks
+)
+
 from backend.app.services.deduplication_service import (
     remove_exact_duplicates,
     remove_near_duplicates
@@ -152,7 +156,8 @@ def extract_document(
             len(page["text"]) for page in pages
         )
 
-        document.status = "preprocessed"
+        if document.status != "stored":
+            document.status = "preprocessed"
 
         db.commit()
 
@@ -161,7 +166,7 @@ def extract_document(
             "document_id": document_id,
             "filename": document.filename,
             "file_type": document.file_type,
-            "status": "preprocessed",
+            "status": document.status,
             "total_sections": len(pages),
             "total_characters": total_characters,
             "content": pages
@@ -184,7 +189,7 @@ def extract_document(
         )
 
 
-# Document Chunking and Deduplication API
+# Document Chunking, Deduplication and Storage API
 
 @router.post("/{document_id}/chunk")
 def chunk_document(
@@ -263,6 +268,8 @@ def chunk_document(
 
     try:
 
+        # Text Extraction and Preprocessing
+
         raw_pages = extract_text(file_path)
 
         pages = preprocess_pages(raw_pages)
@@ -339,18 +346,25 @@ def chunk_document(
                 "near_duplicates_removed"
             ]
 
+        # Store Chunks in PostgreSQL
+
+        storage_result = store_document_chunks(
+            db=db,
+            document_id=document_id,
+            chunks=chunks,
+            chunking_strategy=chunking_strategy
+        )
+
         # Update Document Status
 
-        document.status = (
-            "chunked"
-            if deduplication == "none"
-            else "deduplicated"
-        )
+        document.status = "stored"
 
         db.commit()
 
+        # API Response
+
         return {
-            "message": "Document processed successfully",
+            "message": "Document processed and stored successfully",
             "document_id": document_id,
             "filename": document.filename,
             "status": document.status,
@@ -376,6 +390,9 @@ def chunk_document(
                 original_count - len(chunks)
             ),
             "total_chunks": len(chunks),
+            "stored_count": storage_result["stored_count"],
+            "replaced_count": storage_result["replaced_count"],
+            "chunk_ids": storage_result["chunk_ids"],
             "chunks": chunks
         }
 
@@ -384,7 +401,7 @@ def chunk_document(
 
         raise HTTPException(
             status_code=422,
-            detail="Unable to process document text"
+            detail="Unable to process or store document chunks"
         )
 
     except (SQLAlchemyError, OSError, RuntimeError):
