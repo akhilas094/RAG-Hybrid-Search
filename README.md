@@ -436,6 +436,8 @@ http://127.0.0.1:8000/redoc
 | POST | /documents/{document_id}/extract | Extract document text and update processing status |
 | POST | /documents/{document_id}/chunk | Generate fixed-size document chunks |
 | POST | /documents/{document_id}/chunk | Generate chunks using the selected chunking strategy |
+| POST | /documents/{document_id}/chunk | Generate and deduplicate document chunks |
+
 Additional APIs for authentication, document processing, hybrid retrieval, answer generation and evaluation will be implemented in upcoming phases.
 
 ---
@@ -539,6 +541,16 @@ The project has successfully completed:
 - Configurable similarity threshold
 - Fixed-size, structure-aware and semantic chunking
 - Unified chunking strategy selection API
+- SHA-256 content hashing
+- Exact duplicate detection
+- Semantic near-duplicate detection
+- Cosine similarity-based duplicate comparison
+- Configurable duplicate similarity threshold
+- Original source metadata preservation
+- Automatic chunk reindexing
+- Deduplication mode selection (none, exact, near)
+- FastAPI chunking and deduplication integration
+- PostgreSQL document status verification
 
 ### Current Milestone
 

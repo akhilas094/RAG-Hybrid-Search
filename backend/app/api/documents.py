@@ -22,6 +22,11 @@ from backend.app.models.document import Document
 from backend.app.services.text_extractor import extract_text
 from backend.app.services.text_preprocessor import preprocess_pages
 
+from backend.app.services.deduplication_service import (
+    remove_exact_duplicates,
+    remove_near_duplicates
+)
+
 from backend.app.services.chunking_service import (
     fixed_size_chunking,
     structure_aware_chunking,
@@ -179,7 +184,7 @@ def extract_document(
         )
 
 
-# Document Chunking API
+# Document Chunking and Deduplication API
 
 @router.post("/{document_id}/chunk")
 def chunk_document(
@@ -204,6 +209,18 @@ def chunk_document(
 
     similarity_threshold: float = Query(
         0.5,
+        ge=0,
+        le=1
+    ),
+
+    deduplication: Literal[
+        "none",
+        "exact",
+        "near"
+    ] = Query("exact"),
+
+    duplicate_threshold: float = Query(
+        0.95,
         ge=0,
         le=1
     ),
@@ -286,19 +303,78 @@ def chunk_document(
 
             effective_threshold = similarity_threshold
 
-        document.status = "chunked"
+        # Duplicate Detection
+
+        original_count = len(chunks)
+
+        exact_removed = 0
+        near_removed = 0
+
+        # Exact Duplicate Detection
+
+        if deduplication == "exact":
+
+            result = remove_exact_duplicates(chunks)
+
+            chunks = result["chunks"]
+
+            exact_removed = result["duplicates_removed"]
+
+        # Near-duplicate Detection
+
+        elif deduplication == "near":
+
+            result = remove_near_duplicates(
+                chunks,
+                similarity_threshold=duplicate_threshold
+            )
+
+            chunks = result["chunks"]
+
+            exact_removed = result[
+                "exact_duplicates_removed"
+            ]
+
+            near_removed = result[
+                "near_duplicates_removed"
+            ]
+
+        # Update Document Status
+
+        document.status = (
+            "chunked"
+            if deduplication == "none"
+            else "deduplicated"
+        )
 
         db.commit()
 
         return {
-            "message": "Document chunked successfully",
+            "message": "Document processed successfully",
             "document_id": document_id,
             "filename": document.filename,
-            "status": "chunked",
+            "status": document.status,
             "chunking_strategy": chunking_strategy,
             "chunk_size": chunk_size,
             "chunk_overlap": effective_overlap,
             "similarity_threshold": effective_threshold,
+            "deduplication": deduplication,
+            "duplicate_threshold": (
+                duplicate_threshold
+                if deduplication == "near"
+                else None
+            ),
+            "original_count": original_count,
+            "unique_count": (
+                len(chunks)
+                if deduplication != "none"
+                else None
+            ),
+            "exact_duplicates_removed": exact_removed,
+            "near_duplicates_removed": near_removed,
+            "duplicates_removed": (
+                original_count - len(chunks)
+            ),
             "total_chunks": len(chunks),
             "chunks": chunks
         }
@@ -316,5 +392,5 @@ def chunk_document(
 
         raise HTTPException(
             status_code=500,
-            detail="Document chunking failed"
+            detail="Document processing failed"
         )

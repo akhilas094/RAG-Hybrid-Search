@@ -287,14 +287,26 @@
 - [x] Verify all three chunking API strategies
 - [ ] Complete remaining API validation tests
 - [ ] Verify all chunk metadata
+
 #### Duplicate Detection
 
-- [ ] Implement content hashing
-- [ ] Implement exact duplicate detection
-- [ ] Implement near-duplicate detection
-- [ ] Remove redundant document chunks
-- [ ] Test duplicate detection
-
+- [x] Create deduplication_service.py
+- [x] Implement SHA-256 content hashing
+- [x] Implement exact duplicate detection
+- [x] Implement near-duplicate detection
+- [x] Implement cosine similarity comparison
+- [x] Implement configurable duplicate threshold
+- [x] Implement redundant chunk removal
+- [x] Implement chunk reindexing
+- [x] Preserve original source metadata
+- [x] Implement empty input handling
+- [x] Integrate deduplication with FastAPI
+- [x] Implement deduplication mode selection
+- [x] Implement document status update
+- [x] Verify deduplicated status in PostgreSQL
+- [ ] Complete remaining duplicate detection tests
+- [ ] Verify all API response counts
+- [ ] Store duplicate source metadata permanently
 #### Document Chunk Storage
 
 - [ ] Integrate chunking service with PostgreSQL
@@ -500,14 +512,12 @@
 
 **Current Phase:** Phase 5 - Document Processing.
 
-**Latest Milestone:** Semantic chunking and
-three-strategy chunking API integration.
+**Latest Milestone:** Exact and near-duplicate detection
+with FastAPI integration.
 
-**Next Task:** Exact duplicate detection and
-SHA-256 content hashing.
+**Next Task:** PostgreSQL document chunk storage.
 
 **Last Updated:** December 23, 2026.
-
 **GitHub Status:** Latest preprocessing changes
 must be committed and pushed if not already completed.
 **GitHub Status:** Latest database model changes must be committed and pushed if not already completed.
