@@ -64,3 +64,5 @@ python-multipart
 pypdf
 beautifulsoup4==4.15.0
 markdown==3.11.4
+numpy==2.5.5
+sentence-transformers==6.3.0

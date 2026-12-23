@@ -1,4 +1,9 @@
 import re
+import numpy as np
+
+from backend.app.services.embedding_service import (
+    generate_embeddings
+)
 DEFAULT_CHUNK_SIZE = 500
 DEFAULT_CHUNK_OVERLAP = 100
 
@@ -159,6 +164,115 @@ def structure_aware_chunking(
                 "chunk_index": len(chunks),
                 "content": current_chunk,
                 "chunking_strategy": "structure_aware",
+                "page_number": page_number
+            })
+
+    if not chunks:
+        raise ValueError(
+            "No chunks generated from document"
+        )
+
+    return chunks
+
+def semantic_chunking(
+    pages,
+    chunk_size=DEFAULT_CHUNK_SIZE,
+    similarity_threshold=0.5
+):
+
+    if chunk_size <= 0:
+        raise ValueError(
+            "Chunk size must be greater than zero"
+        )
+
+    if not 0 <= similarity_threshold <= 1:
+        raise ValueError(
+            "Similarity threshold must be between 0 and 1"
+        )
+
+    chunks = []
+
+    for page in pages:
+
+        text = page["text"].strip()
+
+        if not text:
+            continue
+
+        page_number = page.get("page_number")
+
+        sentences = re.split(
+            r"(?<=[.!?])\s+|\n+",
+            text
+        )
+
+        units = []
+
+        for sentence in sentences:
+
+            sentence = sentence.strip()
+
+            if not sentence:
+                continue
+
+            if len(sentence) <= chunk_size:
+
+                units.append(sentence)
+
+            else:
+
+                for start in range(
+                    0, len(sentence), chunk_size
+                ):
+
+                    units.append(
+                        sentence[start:start + chunk_size]
+                    )
+
+        if not units:
+            continue
+
+        embeddings = generate_embeddings(units)
+
+        current_chunk = units[0]
+
+        for i in range(1, len(units)):
+
+            similarity = float(
+                np.dot(
+                    embeddings[i - 1],
+                    embeddings[i]
+                )
+            )
+
+            combined = (
+                current_chunk + " " + units[i]
+            )
+
+            if (
+                similarity < similarity_threshold
+                or len(combined) > chunk_size
+            ):
+
+                chunks.append({
+                    "chunk_index": len(chunks),
+                    "content": current_chunk,
+                    "chunking_strategy": "semantic",
+                    "page_number": page_number
+                })
+
+                current_chunk = units[i]
+
+            else:
+
+                current_chunk = combined
+
+        if current_chunk:
+
+            chunks.append({
+                "chunk_index": len(chunks),
+                "content": current_chunk,
+                "chunking_strategy": "semantic",
                 "page_number": page_number
             })
 

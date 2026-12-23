@@ -531,6 +531,14 @@ The project has successfully completed:
 - Configurable maximum chunk size
 - Chunking strategy selection
 - Fixed-size and structure-aware API integration
+- Sentence Transformers embedding service
+- all-MiniLM-L6-v2 pretrained embedding model
+- 384-dimensional normalized embeddings
+- Semantic document chunking
+- Cosine similarity-based sentence grouping
+- Configurable similarity threshold
+- Fixed-size, structure-aware and semantic chunking
+- Unified chunking strategy selection API
 
 ### Current Milestone
 

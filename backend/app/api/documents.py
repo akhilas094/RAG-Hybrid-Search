@@ -1,4 +1,6 @@
 
+from typing import Literal
+
 from fastapi import (
     APIRouter,
     UploadFile,
@@ -19,15 +21,11 @@ from backend.app.models.document import Document
 
 from backend.app.services.text_extractor import extract_text
 from backend.app.services.text_preprocessor import preprocess_pages
-from typing import Literal
-from backend.app.services.chunking_service import (
-    fixed_size_chunking,
-    DEFAULT_CHUNK_SIZE,
-    DEFAULT_CHUNK_OVERLAP
-)
+
 from backend.app.services.chunking_service import (
     fixed_size_chunking,
     structure_aware_chunking,
+    semantic_chunking,
     DEFAULT_CHUNK_SIZE,
     DEFAULT_CHUNK_OVERLAP
 )
@@ -181,8 +179,6 @@ def extract_document(
         )
 
 
-
-
 # Document Chunking API
 
 @router.post("/{document_id}/chunk")
@@ -191,7 +187,8 @@ def chunk_document(
 
     chunking_strategy: Literal[
         "fixed_size",
-        "structure_aware"
+        "structure_aware",
+        "semantic"
     ] = Query("fixed_size"),
 
     chunk_size: int = Query(
@@ -205,11 +202,19 @@ def chunk_document(
         ge=0
     ),
 
+    similarity_threshold: float = Query(
+        0.5,
+        ge=0,
+        le=1
+    ),
+
     db: Session = Depends(get_db)
 ):
 
     if chunking_strategy == "fixed_size":
+
         if chunk_overlap >= chunk_size:
+
             raise HTTPException(
                 status_code=400,
                 detail="Chunk overlap must be smaller than chunk size"
@@ -245,6 +250,11 @@ def chunk_document(
 
         pages = preprocess_pages(raw_pages)
 
+        effective_overlap = 0
+        effective_threshold = None
+
+        # Fixed-size Chunking
+
         if chunking_strategy == "fixed_size":
 
             chunks = fixed_size_chunking(
@@ -255,14 +265,26 @@ def chunk_document(
 
             effective_overlap = chunk_overlap
 
-        else:
+        # Structure-aware Chunking
+
+        elif chunking_strategy == "structure_aware":
 
             chunks = structure_aware_chunking(
                 pages,
                 chunk_size=chunk_size
             )
 
-            effective_overlap = 0
+        # Semantic Chunking
+
+        else:
+
+            chunks = semantic_chunking(
+                pages,
+                chunk_size=chunk_size,
+                similarity_threshold=similarity_threshold
+            )
+
+            effective_threshold = similarity_threshold
 
         document.status = "chunked"
 
@@ -276,6 +298,7 @@ def chunk_document(
             "chunking_strategy": chunking_strategy,
             "chunk_size": chunk_size,
             "chunk_overlap": effective_overlap,
+            "similarity_threshold": effective_threshold,
             "total_chunks": len(chunks),
             "chunks": chunks
         }
@@ -288,7 +311,7 @@ def chunk_document(
             detail="Unable to process document text"
         )
 
-    except (SQLAlchemyError, OSError):
+    except (SQLAlchemyError, OSError, RuntimeError):
         db.rollback()
 
         raise HTTPException(

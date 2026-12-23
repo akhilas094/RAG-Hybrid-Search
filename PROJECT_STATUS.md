@@ -255,8 +255,6 @@
 
 #### Document Chunking
 
-#### Document Chunking
-
 - [x] Create chunking_service.py
 - [x] Implement fixed-size chunking
 - [x] Implement configurable chunk size
@@ -271,17 +269,24 @@
 - [x] Implement structure-aware chunking
 - [x] Implement paragraph-based splitting
 - [x] Implement sentence-based splitting
-- [x] Implement maximum chunk size handling
 - [x] Test structure-aware chunking
-- [x] Implement chunking strategy selection
 - [x] Integrate structure-aware chunking with FastAPI
-- [x] Verify structure-aware API execution
-- [ ] Implement semantic chunking
-- [ ] Test semantic chunking
-- [ ] Integrate semantic chunking with FastAPI
-- [ ] Verify all chunk metadata
+- [x] Install Sentence Transformers
+- [x] Create embedding_service.py
+- [x] Configure all-MiniLM-L6-v2 model
+- [x] Download pretrained embedding model
+- [x] Verify 384-dimensional embeddings
+- [x] Implement semantic chunking
+- [x] Implement cosine similarity
+- [x] Implement configurable similarity threshold
+- [x] Test semantic grouping
+- [x] Test page number preservation
+- [x] Test maximum chunk size
+- [x] Implement all three chunking strategy options
+- [x] Integrate semantic chunking with FastAPI
+- [x] Verify all three chunking API strategies
 - [ ] Complete remaining API validation tests
-
+- [ ] Verify all chunk metadata
 #### Duplicate Detection
 
 - [ ] Implement content hashing
@@ -495,12 +500,13 @@
 
 **Current Phase:** Phase 5 - Document Processing.
 
-**Latest Milestone:** Structure-aware chunking
-and chunking strategy selection API integration.
+**Latest Milestone:** Semantic chunking and
+three-strategy chunking API integration.
 
-**Next Task:** Implement semantic chunking.
+**Next Task:** Exact duplicate detection and
+SHA-256 content hashing.
 
-**Last Updated:** December 22, 2026.
+**Last Updated:** December 23, 2026.
 
 **GitHub Status:** Latest preprocessing changes
 must be committed and pushed if not already completed.
